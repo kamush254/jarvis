@@ -1,0 +1,52 @@
+{
+  "model": {
+    "name": "qwen2.5:1.5b",
+    "url": "http://localhost:11434",
+    "context_tokens": 2048,
+    "timeout_seconds": 300,
+    "keep_alive": "5m"
+  },
+  "models": {
+    "router": {
+      "name": "qwen2.5:1.5b",
+      "keep_alive": "10m"
+    },
+    "writer": {
+      "name": "qwen2.5:3b-instruct",
+      "keep_alive": "2m"
+    }
+  },
+  "writing_style": "natural",
+  "research": {
+    "enabled": true,
+    "max_results": 5,
+    "pages_to_read": 3,
+    "page_char_limit": 2000
+  },
+  "approved_folders": [],
+  "apps": {
+    "word": "winword",
+    "excel": "excel",
+    "powerpoint": "powerpnt",
+    "chrome": "chrome",
+    "edge": "msedge",
+    "notepad": "notepad",
+    "calculator": "calc",
+    "file explorer": "explorer",
+    "paint": "mspaint"
+  },
+  "permissions": {
+    "low": "allow",
+    "medium": "confirm",
+    "high": "confirm"
+  },
+  "memory": {
+    "enabled": true
+  },
+  "ui": {
+    "always_on_top": true,
+    "opacity": 0.95,
+    "geometry": "420x520+40+40"
+  },
+  "hotkey": "ctrl+alt+j"
+}
