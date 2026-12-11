@@ -55,11 +55,16 @@ def _short(value, limit=40):
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
-def _display(value, limit=60):
+def _display(value, limit=60, preserve_tail=False):
     """A value as a person would read it (paths keep their single backslashes)."""
     if isinstance(value, str):
         text = " ".join(value.split())
-        shown = text if len(text) <= limit - 2 else text[: limit - 5] + "..."
+        if len(text) <= limit - 2:
+            shown = text
+        elif preserve_tail:
+            shown = "..." + text[-(limit - 3):]
+        else:
+            shown = text[: limit - 5] + "..."
         return f"'{shown}'"
     return _short(value, limit)
 
@@ -239,7 +244,10 @@ class Tool:
                 return str(self.describe(args))
         except Exception:
             pass
-        shown = ", ".join(f"{k}={_display(v)}" for k, v in args.items())
+        shown = ", ".join(
+            f"{k}={_display(v, preserve_tail=self.args.get(k, {}).get('type') == 'path')}"
+            for k, v in args.items()
+        )
         return f"{self.name}({shown})"
 
 

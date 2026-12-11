@@ -62,6 +62,18 @@ returned resolved path for the subsequent operation, and consider
 platform-specific safe-open techniques if another process could change
 symlinks or directories between the check and the operation.
 
+## Permissions and audit log
+
+Tool risk levels are `low`, `medium`, and `high`. The `permissions` settings
+control whether actions are allowed, denied, or require confirmation. Medium
+risk actions accept `y` or `yes`; high risk actions always require the full
+word `yes`, even when configured as `allow`.
+
+The executor writes each attempt to `data/audit.jsonl` by default, including
+the request, arguments, decision, and result. Treat this local log as potentially
+sensitive. If logging fails, risky actions are refused; low-risk actions may
+still run but report that they were not logged.
+
 ## Settings
 
 The guard uses the existing Jarvis settings:
@@ -77,6 +89,9 @@ interface below to change the approved-folder list.
 Run commands from the repository root:
 
 ```powershell
+# Show every recorded tool attempt
+python -m security.audit_log --show
+
 # Run the self-test
 python -m security.allowed_paths
 
